@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你是哪種工作類型？</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            background-color: #fdfdfd;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px 30px;
+        }
+        .question-block h2 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .options label:hover {
+            background-color: #e8f0fe;
+            border-color: #a8d4ff;
+        }
+        .options input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        .options input[type="radio"]:checked + span {
+            color: #0056b3;
+            font-weight: bold;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .button {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+        }
+        .button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .button:active {
+            transform: translateY(0);
+        }
+        .results-section {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #eaf6ff;
+            border-radius: 10px;
+            border: 1px solid #cceeff;
+            display: none; /* 初始隱藏 */
+        }
+        .results-section h2 {
+            color: #0056b3;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 25px;
+        }
+        .score-display {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .score-display div {
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        .result-type {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-left: 5px solid #007bff;
+            border-radius: 8px;
+        }
+        .result-type h3 {
+            color: #007bff;
+            font-size: 1.6em;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .result-type p {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #444;
+        }
+        .result-type ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            padding-left: 0;
+            color: #555;
+        }
+        .result-type ul li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>你是哪種工作類型？</h1>
+
+        <form id="personalityQuiz">
+            <div class="question-block">
+                <h2>第1題 遇到壓力時，你傾向於：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A" required> <span>A. 尋找人傾訴</span></label>
+                    <label><input type="radio" name="q1" value="B"> <span>B. 冷靜分析原因</span></label>
+                    <label><input type="radio" name="q1" value="C"> <span>C. 躲起來或逃避一會兒</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <h2>第2題 參加社交活動時，你通常：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A" required> <span>A. 積極參與、話題中心</span></label>
+                    <label><input type="radio" name="q2" value="B"> <span>B. 禮貌應對、不主動出風頭</span></label>
+                    <label><input type="radio" name="q2" value="C"> <span>C. 會想找理由早點離開</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <h2>第3題 在做決定時，你最依賴：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A" required> <span>A. 直覺與感覺</span></label>
+                    <label><input type="radio" name="q3" value="B"> <span>B. 資料與邏輯推理</span></label>
+                    <label><input type="radio" name="q3" value="C"> <span>C. 情緒或個人經驗</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <h2>第4題 當你與人起衝突時，你會：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A" required> <span>A. 當面直接溝通</span></label>
+                    <label><input type="radio" name="q4" value="B"> <span>B. 找個時間理性解釋</span></label>
+                    <label><input type="radio" name="q4" value="C"> <span>C. 先冷處理，避免對抗</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <h2>第5題 你的時間觀念是：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A" required> <span>A. 很有行動力，說做就做</span></label>
+                    <label><input type="radio" name="q5" value="B"> <span>B. 有規劃，按步驟進行</span></label>
+                    <label><input type="radio" name="q5" value="C"> <span>C. 常常拖延，靠靈感驅動</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <h2>第6題 你比較喜歡的工作模式是：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="A" required> <span>A. 快速多變，充滿挑戰</span></label>
+                    <label><input type="radio" name="q6" value="B"> <span>B. 穩定清楚，有規則</span></label>
+                    <label><input type="radio" name="q6" value="C"> <span>C. 自由彈性，有空間思考</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <h2>第7題 你面對人際關係的態度：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="A" required> <span>A. 喜歡主動建立關係</span></label>
+                    <label><input type="radio" name="q7" value="B"> <span>B. 看場合互動，不勉強</span></label>
+                    <label><input type="radio" name="q7" value="C"> <span>C. 比較怕生或怕被拒絕</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <h2>第8題 面對陌生情境（如新環境）：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="A" required> <span>A. 興奮期待</span></label>
+                    <label><input type="radio" name="q8" value="B"> <span>B. 謹慎觀察</span></label>
+                    <label><input type="radio" name="q8" value="C"> <span>C. 緊張壓力大</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <h2>第9題 你遇到批評時：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="A" required> <span>A. 覺得是挑戰、會回應</span></label>
+                    <label><input type="radio" name="q9" value="B"> <span>B. 接受意見，嘗試改進</span></label>
+                    <label><input type="radio" name="q9" value="C"> <span>C. 容易玻璃心、情緒受影響</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <h2>第10題 你對未來的想像是：</h2>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="A" required> <span>A. 目標清楚、立刻想實現</span></label>
+                    <label><input type="radio" name="q10" value="B"> <span>B. 有計畫慢慢來</span></label>
+                    <label><input type="radio" name="q10" value="C"> <span>C. 常常不確定或焦慮</span></label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="button">查看結果</button>
+            </div>
+        </form>
+
+        <div id="results" class="results-section">
+            <h2>🧩【結果分析】</h2>
+            <div class="score-display">
+                <div>A 選項：<span id="scoreA">0</span> 個</div>
+                <div>B 選項：<span id="scoreB">0</span> 個</div>
+                <div>C 選項：<span id="scoreC">0</span> 個</div>
+            </div>
+
+            <div id="resultTypeA" class="result-type" style="display: none;">
+                <h3>🔥 A型：外向行動型</h3>
+                <p>你是一個積極、熱情、有行動力的人。不喜歡拖延，喜歡與人互動，是天生的發起者或領導者。你充滿企圖心，但有時候可能衝動或欠缺耐心。</p>
+                <ul>
+                    <li><b>優點：</b> 熱情、行動派、樂觀積極</li>
+                    <li><b>挑戰：</b> 有時過於急躁、忽略細節</li>
+                </ul>
+                <p>適合的工作環境：需要快速決策、不斷創新、與人頻繁互動的領域，例如銷售、行銷、創業、專案管理、業務開發等。</p>
+            </div>
+
+            <div id="resultTypeB" class="result-type" style="display: none;">
+                <h3>🧊 B型：理性思考型</h3>
+                <p>你是個冷靜、理性、有計畫性的人，做事重視邏輯與效率。你不喜歡情緒化的環境，偏好清楚的規則與穩定的節奏。</p>
+                <ul>
+                    <li><b>優點：</b> 有條理、判斷力強、成熟穩定</li>
+                    <li><b>挑戰：</b> 情感表達不多、可能較難親近</li>
+                </ul>
+                <p>適合的工作環境：需要深度分析、系統性思考、注重精準度的領域，例如工程師、會計師、資料分析師、研究員、IT專業人員等。</p>
+            </div>
+
+            <div id="resultTypeC" class="result-type" style="display: none;">
+                <h3>🌊 C型：感性內向型</h3>
+                <p>你擁有豐富的內心世界與細膩的感受力，喜歡思考、觀察人性，有藝術氣質傾向。雖然比較內向，但你對人真誠深刻，只是不善於表達。</p>
+                <ul>
+                    <li><b>優點：</b> 同理心強、敏銳、想像力豐富</li>
+                    <li><b>挑戰：</b> 情緒化、容易不安、逃避壓力</li>
+                </ul>
+                <p>適合的工作環境：需要創造力、同理心、獨立作業空間的領域，例如設計師、作家、藝術家、諮詢師、社工、心理學家等。</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('personalityQuiz').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單的默認提交行為
+
+            let scoreA = 0;
+            let scoreB = 0;
+            let scoreC = 0;
+
+            const questions = 10;
+            let allAnswered = true;
+
+            for (let i = 1; i <= questions; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selectedOption) {
+                    allAnswered = false;
+                    break;
+                }
+                const value = selectedOption.value;
+                if (value === 'A') {
+                    scoreA++;
+                } else if (value === 'B') {
+                    scoreB++;
+                } else if (value === 'C') {
+                    scoreC++;
+                }
+            }
+
+            if (!allAnswered) {
+                alert('請回答所有問題才能查看結果！');
+                return;
+            }
+
+            document.getElementById('scoreA').textContent = scoreA;
+            document.getElementById('scoreB').textContent = scoreB;
+            document.getElementById('scoreC').textContent = scoreC;
+
+            // 隱藏所有結果類型
+            document.getElementById('resultTypeA').style.display = 'none';
+            document.getElementById('resultTypeB').style.display = 'none';
+            document.getElementById('resultTypeC').style.display = 'none';
+
+            // 判斷最高分類型並顯示
+            if (scoreA > scoreB && scoreA > scoreC) {
+                document.getElementById('resultTypeA').style.display = 'block';
+            } else if (scoreB > scoreA && scoreB > scoreC) {
+                document.getElementById('resultTypeB').style.display = 'block';
+            } else if (scoreC > scoreA && scoreC > scoreB) {
+                document.getElementById('resultTypeC').style.display = 'block';
+            } else {
+                // 如果有多個類型分數相同或都是最高
+                // 可以選擇顯示所有分數高的類型，或者顯示一個綜合性的結果
+                // 這裡選擇顯示所有得分最高的類型
+                let maxScore = Math.max(scoreA, scoreB, scoreC);
+                if (scoreA === maxScore) document.getElementById('resultTypeA').style.display = 'block';
+                if (scoreB === maxScore) document.getElementById('resultTypeB').style.display = 'block';
+                if (scoreC === maxScore) document.getElementById('resultTypeC').style.display = 'block';
+                
+                if (scoreA === scoreB && scoreB === scoreC) {
+                    // 如果三者分數相同，則顯示一個提示或綜合結果
+                    // For simplicity, we'll just show all three if they are tied for max
+                }
+            }
+
+            document.getElementById('results').style.display = 'block'; // 顯示結果區塊
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' }); // 平滑滾動到結果
+        });
+    </script>
+</body>
+</html>
